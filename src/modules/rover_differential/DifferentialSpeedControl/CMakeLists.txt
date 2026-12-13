@@ -36,4 +36,5 @@ px4_add_library(DifferentialSpeedControl
 )
 
 target_link_libraries(DifferentialSpeedControl PUBLIC PID)
+target_link_libraries(DifferentialSpeedControl PUBLIC rover_collision_prevention) # [PXLABS]
 target_include_directories(DifferentialSpeedControl PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

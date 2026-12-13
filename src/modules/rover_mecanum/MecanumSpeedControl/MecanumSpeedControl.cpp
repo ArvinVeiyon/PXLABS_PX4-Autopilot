@@ -72,6 +72,8 @@ void MecanumSpeedControl::updateSpeedControl()
 	// Throttle Setpoints
 	if (PX4_ISFINITE(_speed_x_setpoint) && PX4_ISFINITE(_speed_y_setpoint)) {
 		Vector2f speed_setpoint = calcSpeedSetpoint();
+		// [PXLABS] Collision prevention limits forward (body x) speed only (no-op while CP_DIST <= 0)
+		speed_setpoint(0) = _collision_prevention.modifySpeedSetpoint(speed_setpoint(0), 0.f);
 		rover_throttle_setpoint_s rover_throttle_setpoint{};
 		rover_throttle_setpoint.timestamp = _timestamp;
 

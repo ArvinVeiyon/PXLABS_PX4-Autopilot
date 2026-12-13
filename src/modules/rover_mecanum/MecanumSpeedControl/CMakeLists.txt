@@ -36,5 +36,6 @@ px4_add_library(MecanumSpeedControl
 )
 
 target_link_libraries(MecanumSpeedControl PUBLIC PID)
+target_link_libraries(MecanumSpeedControl PUBLIC rover_collision_prevention) # [PXLABS]
 target_link_libraries(MecanumSpeedControl PUBLIC pure_pursuit)
 target_include_directories(MecanumSpeedControl PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

@@ -42,6 +42,7 @@
 #include <lib/pid/PID.hpp>
 #include <matrix/matrix/math.hpp>
 #include <lib/slew_rate/SlewRate.hpp>
+#include <lib/rover_collision_prevention/RoverCollisionPrevention.hpp> // [PXLABS]
 #include <math.h>
 
 // uORB includes
@@ -128,6 +129,7 @@ private:
 	PID _pid_speed_y;
 	SlewRate<float> _adjusted_speed_x_setpoint{0.f};
 	SlewRate<float> _adjusted_speed_y_setpoint{0.f};
+	RoverCollisionPrevention _collision_prevention{this}; // [PXLABS] forward speed limiting from obstacle data
 
 	DEFINE_PARAMETERS(
 		(ParamFloat<px4::params::RO_MAX_THR_SPEED>) _param_ro_max_thr_speed,

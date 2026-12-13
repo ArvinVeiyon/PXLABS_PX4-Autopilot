@@ -36,4 +36,5 @@ px4_add_library(AckermannSpeedControl
 )
 
 target_link_libraries(AckermannSpeedControl PUBLIC PID)
+target_link_libraries(AckermannSpeedControl PUBLIC rover_collision_prevention) # [PXLABS]
 target_include_directories(AckermannSpeedControl PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

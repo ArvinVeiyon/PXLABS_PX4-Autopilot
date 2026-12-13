@@ -67,7 +67,9 @@ void DifferentialSpeedControl::updateSpeedControl()
 
 	// Throttle Setpoint
 	if (PX4_ISFINITE(_speed_setpoint)) {
-		const float speed_setpoint = calcSpeedSetpoint();
+		// [PXLABS] Collision prevention limits forward speed (no-op while CP_DIST <= 0)
+		const float speed_setpoint = _collision_prevention.modifySpeedSetpoint(calcSpeedSetpoint(), 0.f);
+		// [UPSTREAM] const float speed_setpoint = calcSpeedSetpoint();
 		rover_throttle_setpoint_s rover_throttle_setpoint{};
 		rover_throttle_setpoint.timestamp = _timestamp;
 		rover_throttle_setpoint.throttle_body_x = RoverControl::speedControl(_adjusted_speed_setpoint, _pid_speed,
