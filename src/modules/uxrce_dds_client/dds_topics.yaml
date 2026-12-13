@@ -104,6 +104,17 @@ publications:
     type: px4_msgs::msg::HomePosition
     rate_limit: 5.
 
+  # [PXLABS] Rover setpoint feedback publications
+  # ([PXLABS] /fmu/out/input_rc is upstream since v1.18 - no longer carried here)
+  - topic: /fmu/out/esc_status
+    type: px4_msgs::msg::EscStatus
+
+  - topic: /fmu/out/rover_throttle_setpoint
+    type: px4_msgs::msg::RoverThrottleSetpoint
+
+  - topic: /fmu/out/rover_steering_setpoint
+    type: px4_msgs::msg::RoverSteeringSetpoint
+
   - topic: /fmu/out/wind
     type: px4_msgs::msg::Wind
     rate_limit: 1.
