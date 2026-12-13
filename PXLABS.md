@@ -26,6 +26,28 @@ This repository is a customized fork of [PX4-Autopilot](https://github.com/PX4/P
 
 > **NOTE:** `pxlabs/PXLabs_Firmware/` still holds the **v1.17.0-2.1.0** binaries until a 1.18 build is released.
 
+## Rover Collision Prevention on v1.18 (branch `pxlabs-v1.18.0-collision`, 2026-12-13) — NOT YET TESTED
+
+Ported from `pxlabs-v1.16.1-r2-Beta`. Library `src/lib/rover_collision_prevention/`, hooked into the 1.18
+speed controllers (`AckermannSpeedControl`, `DifferentialSpeedControl`, `MecanumSpeedControl`), so it acts in
+every speed-controlled mode, including the companion AutoNav external mode. Pure Manual (stick → throttle)
+does not pass through speed control and is **not** protected.
+
+| Parameter | Default | Use |
+|-----------|---------|-----|
+| `CP_DIST` | -1 (off) | Stop distance [m] in front of the vehicle. > 0 enables. |
+| `CP_DELAY` | 0.4 s | Sensor delay; widens the slow-down zone (`CP_DIST + max(1 m, v·delay)`). |
+| `CP_GO_NO_DATA` | 0 | 0 = stop if no valid data in the front ±45° sector. |
+| `CP_GUIDE_ANG` | 30° | **Not used yet on 1.18** (yaw guidance not ported). |
+
+Inputs: `obstacle_distance` (companion `/fmu/in/obstacle_distance`, 72 × 5° bins, BODY_FRD) and horizontal
+`distance_sensor`. Use `UINT16_MAX` for directions not covered by any sensor — **never 0** (0 = obstacle touching).
+Debug topics: `obstacle_distance_fused`, `collision_constraints`. After 5 s without data the vehicle is commanded
+to Hold.
+
+> **CAUTION:** Forward only — reversing is not protected. Braking follows `RO_DECEL_LIM`; set `CP_DIST`
+> with margin for stopping distance. Bench-test with wheels off the ground before any floor test.
+
 ## Repository Information
 
 | Property | Value |
