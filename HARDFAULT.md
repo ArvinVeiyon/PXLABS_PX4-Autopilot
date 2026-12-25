@@ -150,22 +150,20 @@ folded into "RESOLVED":
    much lower rate than the DLL-related faults did, so a clean 8h window is not
    meaningful evidence either way for it. Track it separately.
 
-## Known gap: not yet in any v1.18 upstream tag
+## v1.18: the fix is in v1.18.0 final (closed 2026-12-25)
 
-PR#28141 landed on PX4 `main` on 2026-08-05. As of 2026-08-29, none of the upstream
-v1.18 tags cut so far include it:
+PR#28141 landed on PX4 `main` on 2026-08-05 and was backported to 1.18 as commit `ab86cd9dab2`.
 
-| Tag | Date | Contains PR#28141? |
-|---|---|---|
-| `v1.18.0-alpha1` | 2026-05-13 | No |
-| `v1.18.0-beta1` | 2026-07-08 | No |
-| `v1.18.0-beta2` | 2026-07-31 | No |
+| Tag | Contains PR#28141? |
+|---|---|
+| `v1.18.0-alpha1`, `-beta1` | No |
+| `v1.18.0-beta2` | Yes |
+| `v1.18.0` (final) | **Yes** |
 
-**If this project ever moves to a v1.18-based branch, PR#28141 must be cherry-picked
-onto it again** — the same way it was here — or that board will reproduce this exact
-hard fault. Re-check with `git merge-base --is-ancestor 9f4bc80006caf7d5d8bcf809b4ccd046fb5eded6 <tag>`
-against whatever v1.18 tag is current at that time, since a later rc/GA tag may include
-it by then.
+> **NOTE:** Check for `ab86cd9dab2` or look for the DLL calibration in `boards/px4/fmu-v6xrt/src/init.c`. The hash of the original
+> commit (`9f4bc80006c`) is not in 1.18, so a check with that hash gives a false "missing".
+
+The 8 h test of this document was done with 1.17. It must be repeated with the PXLABS 1.18 build before a release.
 
 ## Separate bug noticed along the way (not part of this fix)
 

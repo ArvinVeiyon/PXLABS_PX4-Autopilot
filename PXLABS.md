@@ -7,7 +7,9 @@ This repository is a customized fork of [PX4-Autopilot](https://github.com/PX4/P
 > See [`HARDFAULT.md`](HARDFAULT.md) for the investigation and fix behind the
 > recurring hard fault resolved in `v1.17.0-2.1.0` (soak-confirmed 2026-08-29).
 
-## v1.18.0 Port (2026-12-13) — NOT YET HARDWARE-TESTED
+## v1.18.0 Port — beta `v1.18.0-3.0.0-beta1` (2026-12-25) — NOT YET HARDWARE-TESTED
+
+Release notes and acceptance checklist: [`RELEASE_NOTES_v1.18.0-3.0.0-beta1.md`](pxlabs/Documents/RELEASE_NOTES_v1.18.0-3.0.0-beta1.md)
 
 `pxlabs-v1.18.0-dev` = clean upstream `v1.18.0` + the PXLABS defaults carried from `pxlabs-v1.17.0-dev`:
 
@@ -24,18 +26,19 @@ This repository is a customized fork of [PX4-Autopilot](https://github.com/PX4/P
 > `motor_temperature` added). The companion `px4_msgs` and wheel-odometry node must be updated **before** flashing
 > 1.18 on a rover. An 8 h soak is required before any 1.18 release.
 
-> **NOTE:** `pxlabs/PXLabs_Firmware/` still holds the **v1.17.0-2.1.0** binaries until a 1.18 build is released.
+> **NOTE:** `pxlabs/PXLabs_Firmware/` holds the **v1.17.0-2.1.0** binaries (the way back). Files of the beta go into the subfolder
+> `pxlabs/PXLabs_Firmware/v1.18.0-3.0.0-beta1/`, added in the commit after the tag, because they are built from the tag.
 
 ## Repository Information
 
 | Property | Value |
 |----------|-------|
 | Latest Release | `v1.17.0-2.1.0` (2026-08-29) |
-| Latest Beta | `pxlabs-v1.17.0-r2-Beta` (2026-05-29) |
+| Latest Beta | `v1.18.0-3.0.0-beta1` (2026-12-25, **not yet hardware-tested**) |
 | Development | `pxlabs-v1.18.0-dev` (v1.18 port, **not yet hardware-tested**); `pxlabs-v1.17.0-dev` kept for 1.17 hotfixes |
 | Upstream Base | PX4 v1.18.0 (this branch); clean reference branch `px4-v1.18.0` |
 | Target Board | NXP FMU-V6XRT |
-| Hardware Verified | Yes — 2026-05-24 |
+| Hardware Verified | 1.17: yes — 2026-05-24. 1.18: **no** |
 | Upstream Repo | https://github.com/PX4/PX4-Autopilot |
 | Maintainer | PXLABS |
 
@@ -56,27 +59,36 @@ PXLABS uses two parallel tag schemes:
 
 > **How QGC version display works:** PX4's cmake picks up the nearest `v*` git tag at configure time and bakes it into the firmware. QGC reads the custom version part (after `v1.17.0-`) and displays it as **Custom Fw. Ver.**
 > - Tag `v1.17.0-2.0.0` → QGC shows `2.0.0`
-> - Tag `v1.17.0-2.0.0-beta1` → QGC shows `2.0.0 (beta)`
+> - Tag `v1.18.0-3.0.0-beta1` → Custom Fw. Ver. `3.0.0`; the mark beta stands behind the **Firmware Version** (`1.18.0`)
+> - Between tags (`v1.18.0-1-g…`) → Custom Fw. Ver. `0.0.0`, marked dev
 > No source code changes are needed — version display is purely tag-driven.
+
+> **CAUTION — order of a release:** (1) commit code and documents, (2) make the tag on that commit, (3) build from the tag in a folder
+> without a `build/` directory, (4) check the `git_identity` in the `.px4`: it must be exactly the tag, (5) add the binaries in the next commit.
+> A firmware built before its tag shows the old version. This happened with `v1.17.0-2.1.0`: its binary (commit `860013bab7`) shows `2.0.0`.
 
 ## Branch & Tag Structure
 
 | Branch / Tag | Type | Description |
 |--------------|------|-------------|
+| `px4-v1.18.0` | Branch | Clean upstream PX4 v1.18.0 — reference base, no PXLABS changes |
+| `v1.18.0-3.0.0-beta1` | Tag | **Latest beta** — PX4 1.18.0 + PXLABS defaults, not yet hardware-tested (2026-12-25) |
+| `pxlabs-v1.18.0-dev` | Branch | Active development on 1.18 |
+| `pxlabs-v1.18.0-collision` | Branch | 1.18 dev + rover collision prevention, untested |
 | `px4-v1.17.0` | Branch | Clean upstream PX4 v1.17.0 — reference base, no PXLABS changes |
 | `pxlabs-v1.17.0-r1` | Branch + Tag | Stable release 1 — hardware verified 2026-05-24 |
 | `pxlabs-v1.17.0-r2-Beta` | Tag | Beta release 2 — esc_status DDS, tested 2026-05-29 |
-| `v1.17.0-2.1.0` | Tag | **Latest release** — QGC shows `2.1.0` (2026-08-29) |
+| `v1.17.0-2.1.0` | Tag | **Latest release** (2026-08-29) — its binary shows `2.0.0`, see the caution above |
 | `pxlabs-v1.17.0-2.1.0` | Branch | Release branch for v2.1.0 |
 | `v1.17.0-2.0.0` | Tag | Previous release — QGC shows `2.0.0` (2026-05-31) |
 | `1.17.0.2.0` | Tag | Numeric alias for release 2.0.0 (legacy scheme, discontinued as of v2.1.0) |
 | `pxlabs-v1.17.0-2.0.0` | Branch | Release branch for v2.0.0 |
-| `pxlabs-v1.17.0-dev` | Branch | Active development for next release |
+| `pxlabs-v1.17.0-dev` | Branch | Kept for 1.17 hotfixes |
 | `pxlabs-v1.16.1-r1` | Branch + Tag | Previous stable (PX4 v1.16.1 based) |
 | `pxlabs-v1.16.1-r2-Beta` | Branch + Tag | Previous beta — collision prevention (untested) |
 | `pxlabs-v1.16.0-r1` | Branch + Tag | Initial release archive |
 
-## PXLABS Modifications (v1.17.0)
+## PXLABS Modifications (v1.17.0, carried to v1.18.0)
 
 ### Sensor Configuration (NXP FMU-V6XRT)
 
@@ -101,7 +113,8 @@ Additional changes:
 ### DDS Topics (uXRCE-DDS)
 
 **Publications added (FMU → ROS2):**
-- `/fmu/out/input_rc` — RC input telemetry
+- `/fmu/out/input_rc` — RC input telemetry (upstream since 1.18)
+- `/fmu/out/esc_status` — ESC telemetry for wheel odometry
 - `/fmu/out/rover_throttle_setpoint` — rover throttle feedback
 - `/fmu/out/rover_steering_setpoint` — rover steering feedback
 
@@ -148,8 +161,11 @@ cd PXLABS_PX4-Autopilot
 # Stable release
 git checkout pxlabs-v1.17.0-r1
 
+# OR beta on PX4 1.18 (not yet hardware-tested)
+git checkout v1.18.0-3.0.0-beta1
+
 # OR development
-git checkout pxlabs-v1.17.0-dev
+git checkout pxlabs-v1.18.0-dev
 
 git submodule update --init --recursive
 ```
@@ -346,11 +362,11 @@ arm-none-eabi-objcopy -O ihex \
 
 ### Custom Patch File
 
-`pxlabs/PXLABS_V6XRT_CUSTOM.patch` — complete diff of all PXLABS changes against the upstream PX4 v1.17.0 base. Use this to review or re-apply changes to future upstream versions:
+`pxlabs/PXLABS_V6XRT_CUSTOM.patch` — complete diff of all PXLABS changes against the upstream PX4 v1.18.0 base (board files and DDS topics). Use this to review or re-apply changes to future upstream versions:
 
 ```bash
 # Regenerate patch
-git diff px4-v1.17.0..pxlabs-v1.17.0-r1 -- boards/ src/modules/uxrce_dds_client/
+git diff px4-v1.18.0..v1.18.0-3.0.0-beta1 -- boards/ src/modules/uxrce_dds_client/
 
 # Apply patch to a new upstream branch
 git apply --3way pxlabs/PXLABS_V6XRT_CUSTOM.patch
@@ -454,6 +470,13 @@ Work Queue: 12 threads                          RATE        INTERVAL
 
 ## Changelog
 
+### v1.18.0-3.0.0-beta1 — 2026-12-25 (Beta, NOT hardware-tested)
+
+- Rebased onto PX4 v1.18.0 final; PXLABS sensor map, rover modules, optical flow and DDS topics carried over
+- Hard-fault fix (#28141), FRAM fix (#28127) and `/fmu/out/input_rc` now come from upstream
+- No rover collision prevention (branch `pxlabs-v1.18.0-collision`)
+- **Companion software must be rebuilt for 1.18 before flashing** — see the release notes
+
 ### v1.17.0-2.1.0 — 2026-08-29 (Latest Release)
 
 - **Addresses recurring intermittent hard fault** (`UNDEFINSTR`/`NOCP`, random ~5–15 min
@@ -469,9 +492,7 @@ Work Queue: 12 threads                          RATE        INTERVAL
   the separate uXRCE-DDS bug is untouched by this result) — see `HARDFAULT.md`.
 - Firmware stats: flash 61.80% → **62.01%** (+8664 B), SRAM 5.39% → **5.50%**
   (+2112 B), ITCM unchanged 85.42%.
-- **Known gap:** this fix is not yet present in any current upstream v1.18 tag
-  (`alpha1`/`beta1`/`beta2` all predate the PR) — see `HARDFAULT.md` for what to check
-  before ever building from a v1.18 base.
+- Upstream has the fix in 1.18 from `v1.18.0-beta2` on, also in **v1.18.0 final** — see `HARDFAULT.md`.
 
 ### v1.17.0-2.0.0 — 2026-05-31
 
@@ -485,7 +506,7 @@ Work Queue: 12 threads                          RATE        INTERVAL
 - Firmware rebuilt: flash 61.90% (+0.10% from r1)
 - New tested parameter file: `PXlabs_Differential_Rover_NXP_tested_2026-05-29.params`
 
-### pxlabs-v1.17.0-r1 — 2026-05-24 (Current Stable)
+### pxlabs-v1.17.0-r1 — 2026-05-24 (Stable)
 
 - Rebased onto PX4 v1.17.0 upstream
 - All PX4 v1.17.0 improvements included (Zenoh default, RC deadzone, MAVLink v2 default, barometer auto-cal)
