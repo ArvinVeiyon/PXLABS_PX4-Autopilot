@@ -203,6 +203,7 @@ make list_config_targets
 ```
 pxlabs/
 ├── Documents/
+│   ├── RELEASE_NOTES_v1.18.0-3.0.0-beta1.md
 │   ├── Bootloader Update Pixhawk V6X-RT via USB _ PX4 Guide (main).pdf
 │   ├── bootloader_update_v6xrt.md
 │   └── Burning fuses on RT7.pdf
@@ -216,7 +217,8 @@ pxlabs/
 │   ├── px4_fmu-v6xrt_bootloader.map
 │   └── px4_fmu-v6xrt_bootloader.px4
 ├── PXLabs_Firmware/
-│   ├── px4_fmu-v6xrt_default.bin
+│   ├── v1.18.0-3.0.0-beta1/          (beta: .px4, .bin, SHA256SUMS)
+│   ├── px4_fmu-v6xrt_default.bin      (v1.17.0-2.1.0)
 │   ├── px4_fmu-v6xrt_default.px4
 │   ├── px4_fmu-v6xrt_default.elf
 │   └── px4_fmu-v6xrt_default.map
@@ -248,7 +250,18 @@ Built with GCC arm-none-eabi 9.3.1 on Ubuntu 24.04 — 2026-05-24.
 
 ### Pre-compiled Firmware
 
-Built with GCC arm-none-eabi 9.3.1 on Ubuntu 24.04 — 2026-08-29 (v1.17.0-2.1.0).
+**Beta v1.18.0-3.0.0-beta1** — built 2026-12-25 from the tag with GCC 9.3.1. NOT hardware-tested.
+
+| File | Path | Size |
+|------|------|------|
+| PX4 package | `pxlabs/PXLabs_Firmware/v1.18.0-3.0.0-beta1/px4_fmu-v6xrt_default.px4` | 2.2 MB |
+| Firmware binary | `pxlabs/PXLabs_Firmware/v1.18.0-3.0.0-beta1/px4_fmu-v6xrt_default.bin` | 2.4 MB |
+| Checksums | `pxlabs/PXLabs_Firmware/v1.18.0-3.0.0-beta1/SHA256SUMS` | |
+| ELF (debug) | only as file of the GitHub release | |
+
+Flash usage: **62.12%** flash · **84.46%** ITCM · **5.75%** SRAM
+
+**Release v1.17.0-2.1.0** — built with GCC arm-none-eabi 9.3.1 on Ubuntu 24.04 — 2026-08-29 (v1.17.0-2.1.0).
 
 | File | Path | Size | Description |
 |------|------|------|-------------|
@@ -475,6 +488,7 @@ Work Queue: 12 threads                          RATE        INTERVAL
 - Rebased onto PX4 v1.18.0 final; PXLABS sensor map, rover modules, optical flow and DDS topics carried over
 - Hard-fault fix (#28141), FRAM fix (#28127) and `/fmu/out/input_rc` now come from upstream
 - No rover collision prevention (branch `pxlabs-v1.18.0-collision`)
+- Firmware stats: flash 62.12% · ITCM 84.46% · SRAM 5.75%
 - **Companion software must be rebuilt for 1.18 before flashing** — see the release notes
 
 ### v1.17.0-2.1.0 — 2026-08-29 (Latest Release)

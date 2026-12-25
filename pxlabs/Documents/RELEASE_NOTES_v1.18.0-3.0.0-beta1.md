@@ -11,6 +11,17 @@
 | Shown in G-Control / QGC | Firmware Version `1.18.0` with the mark beta; Custom Fw. Ver. `3.0.0` |
 | Previous release | `v1.17.0-2.1.0` |
 
+## Files
+
+Built from the tag (commit `f2ecd9595f1`, `git_identity` = `v1.18.0-3.0.0-beta1`); in `pxlabs/PXLabs_Firmware/v1.18.0-3.0.0-beta1/` and at the GitHub release.
+
+| File | SHA-256 |
+|---|---|
+| `px4_fmu-v6xrt_default.px4` | `15f91cdc9d1d70a177d0b8d7796b62303d0335ea84175955c324df87aa745dc6` |
+| `px4_fmu-v6xrt_default.bin` | `a476f13330e865a183099af18224c768c65a0fee5a6ef47217572851ea4839d9` |
+
+Memory: flash 62.12 %, ITCM 84.46 %, SRAM 5.75 %.
+
 ## 1 What is in it
 
 | Item | Source |
